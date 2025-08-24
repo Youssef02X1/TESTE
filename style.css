@@ -1,0 +1,90 @@
+
+* { box-sizing: border-box; }
+:root{
+  --blue:#0a66ff;
+  --blue-dark:#0646ad;
+  --text:#1a1a1a;
+  --muted:#f3f6ff;
+}
+html, body { margin:0; padding:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text); background:#fff; }
+
+/* Sidebar right */
+#menu-btn{
+  position: fixed; top: 16px; right: 16px; z-index: 1100;
+  background: var(--blue); color:#fff; border:none; border-radius:10px;
+  padding:10px 14px; font-size:22px; cursor:pointer; box-shadow: 0 6px 20px rgba(10,102,255,.25);
+}
+#sidebar{
+  position: fixed; top:0; right:-260px; width:260px; height:100vh; background: var(--blue);
+  color:#fff; padding-top:80px; transition: right .3s ease; z-index:1099; box-shadow: -6px 0 18px rgba(0,0,0,.15);
+}
+#sidebar.open{ right:0; }
+#sidebar ul{ list-style:none; padding:0 18px; }
+#sidebar li{ margin: 18px 0; }
+#sidebar a{ color:#fff; text-decoration:none; font-weight:700; display:block; padding:12px 14px; border-radius:12px; background: rgba(255,255,255,.12); }
+#sidebar a:hover{ background: rgba(255,255,255,.22); }
+#backdrop{
+  position: fixed; inset:0; background: rgba(0,0,0,.35); opacity:0; pointer-events:none; transition: .3s; z-index: 1090;
+}
+#backdrop.show{ opacity:1; pointer-events:auto; }
+
+/* Hero with animated SVG */
+.hero{ position: relative; height: 70vh; min-height: 420px; overflow: hidden; display:grid; place-items:center; background: linear-gradient(180deg, #fff, var(--muted)); }
+.hero-art{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.sneaker-svg{ width: 80%; max-width: 720px; opacity:.9; }
+.sneaker .sole{ fill:#e7edff; }
+.sneaker .body{ fill: var(--blue); opacity:.92; }
+.sneaker .lace{ stroke:#fff; stroke-width:4; stroke-linecap:round; }
+.sneaker .logo{ stroke:#fff; stroke-width:4; fill:none; }
+.sneaker .heel{ fill: var(--blue-dark); }
+.sneaker{ transform-origin: 50% 50%; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 20px 40px rgba(10,102,255,.25)); }
+@keyframes float{
+  0%,100%{ transform: translateY(0) rotate(-6deg); }
+  50%{ transform: translateY(-10px) rotate(-4deg); }
+}
+
+.overlay{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; padding:20px; }
+.overlay h1{ font-size: clamp(34px, 6vw, 64px); color: var(--blue-dark); letter-spacing:.5px; }
+.overlay p{ color:#334; font-weight:600; }
+
+/* Slider */
+.slider{ overflow:hidden; padding: 28px 0; }
+.slide-track{ display:flex; gap:20px; width: max-content; animation: scroll 22s linear infinite; }
+.slide-track img{ width:220px; height:220px; object-fit:cover; border-radius:20px; border:3px solid var(--muted); }
+@keyframes scroll{
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+
+/* Products */
+.products{ padding: 48px 20px; max-width: 1200px; margin: 0 auto; }
+.products h2{ text-align:center; margin-bottom: 24px; color: var(--blue-dark); }
+.product-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.product{ border:1px solid #e9eefc; border-radius:18px; padding:12px; transition: transform .2s, box-shadow .2s; cursor:pointer; background:#fff; }
+.product:hover{ transform: translateY(-4px); box-shadow: 0 10px 24px rgba(10,102,255,.08); }
+.product img{ width:100%; height: 220px; object-fit:cover; border-radius:14px; }
+.product p{ font-weight:700; margin:10px 6px 0; color:#233; }
+.gallery{ display:none; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.gallery img{ width: calc(50% - 5px); height: 150px; object-fit:cover; border-radius:12px; border:1px solid #eef4ff; }
+
+/* Order form */
+.order{ background: var(--muted); padding: 48px 20px; }
+.order h2{ text-align:center; color: var(--blue-dark); margin-bottom: 16px; }
+#orderForm{ max-width: 860px; margin: 0 auto; display:flex; flex-direction:column; gap:12px; }
+#orderForm .row{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+#orderForm input, #orderForm textarea{ width:100%; padding: 12px 14px; border: 1px solid #d7e1ff; border-radius:12px; outline:none; }
+#orderForm input:focus, #orderForm textarea:focus{ border-color: var(--blue); box-shadow: 0 0 0 4px rgba(10,102,255,.12); }
+.actions{ display:flex; gap:12px; flex-wrap:wrap; }
+button{ background: var(--blue); color:#fff; border:none; padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer; }
+button:hover{ background: var(--blue-dark); }
+.whatsapp-btn{ background:#25D366; color:#fff; text-decoration:none; padding:12px 18px; border-radius:12px; display:inline-flex; align-items:center; gap:8px; font-weight:700; }
+.hint{ color:#335; opacity:.8; font-size:.95rem; }
+
+/* Footer */
+footer{ padding: 22px; text-align:center; background: var(--blue-dark); color:#fff; }
+footer .socials{ margin-top: 8px; display:flex; gap:14px; justify-content:center; }
+.icon-btn{ display:inline-flex; align-items:center; gap:8px; color:#fff; text-decoration:none; background: rgba(255,255,255,.12); padding:8px 12px; border-radius:12px; }
+.icon-btn:hover{ background: rgba(255,255,255,.22); }
+
+/* Accessibility */
+.product:focus{ outline: 3px solid rgba(10,102,255,.35); }

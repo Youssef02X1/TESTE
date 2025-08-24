@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sneakers Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Bouton menu (barre de navigation déroulante à droite) -->
+  <button id="menu-btn" aria-label="Ouvrir le menu">☰</button>
+  <nav id="sidebar" aria-label="Navigation latérale">
+    <ul>
+      <li><a href="#home">🏠 Accueil</a></li>
+      <li><a href="#products">👟 Produits</a></li>
+      <li><a href="#order">🛒 Commande</a></li>
+    </ul>
+  </nav>
+  <div id="backdrop"></div>
+
+  <!-- En-tête avec image animée -->
+  <header id="home" class="hero">
+    <div class="hero-art">
+      <!-- SVG sneaker animé (CSS) -->
+      <svg viewBox="0 0 400 200" class="sneaker-svg" role="img" aria-label="Sneaker animée">
+        <g class="sneaker">
+          <!-- Semelle -->
+          <rect x="60" y="130" width="230" height="24" rx="12" class="sole"/>
+          <!-- Corps -->
+          <path d="M80,120 C110,70 210,60 270,85 L290,120 Z" class="body"/>
+          <!-- Lacets -->
+          <line x1="130" y1="92" x2="175" y2="100" class="lace"/>
+          <line x1="150" y1="86" x2="195" y2="96" class="lace"/>
+          <line x1="170" y1="82" x2="215" y2="94" class="lace"/>
+          <!-- Logo -->
+          <path d="M200,95 C210,88 225,88 235,95" class="logo"/>
+          <!-- Talon -->
+          <rect x="80" y="98" width="28" height="28" rx="8" class="heel"/>
+        </g>
+      </svg>
+    </div>
+    <div class="overlay">
+      <h1>Sneakers Shop</h1>
+      <p>Qualité • Confort • Style</p>
+    </div>
+  </header>
+
+  <!-- Pavé défilant (slider) -->
+  <section class="slider" aria-label="Défilement de sneakers">
+    <div class="slide-track">
+      <img src="assets/images/sneaker1.jpg" alt="Sneaker 1" />
+      <img src="assets/images/sneaker2.jpg" alt="Sneaker 2" />
+      <img src="assets/images/sneaker3.jpg" alt="Sneaker 3" />
+      <img src="assets/images/sneaker4.jpg" alt="Sneaker 4" />
+      <img src="assets/images/sneaker5.jpg" alt="Sneaker 5" />
+      <img src="assets/images/sneaker6.jpg" alt="Sneaker 6" />
+      <!-- boucle du slider (doublon pour scroll infini) -->
+      <img src="assets/images/sneaker1.jpg" alt="" aria-hidden="true" />
+      <img src="assets/images/sneaker2.jpg" alt="" aria-hidden="true" />
+      <img src="assets/images/sneaker3.jpg" alt="" aria-hidden="true" />
+      <img src="assets/images/sneaker4.jpg" alt="" aria-hidden="true" />
+      <img src="assets/images/sneaker5.jpg" alt="" aria-hidden="true" />
+      <img src="assets/images/sneaker6.jpg" alt="" aria-hidden="true" />
+    </div>
+  </section>
+
+  <!-- Produits -->
+  <section id="products" class="products">
+    <h2>Nos Sneakers</h2>
+    <div class="product-grid">
+      <!-- Produit 1 -->
+      <article class="product" tabindex="0" data-name="Sneaker 1">
+        <img src="assets/images/sneaker1.jpg" alt="Sneaker 1" />
+        <p>Sneaker 1</p>
+        <div class="gallery">
+          <img src="assets/images/sneaker1a.jpg" alt="Sneaker 1 vue A" />
+          <img src="assets/images/sneaker1b.jpg" alt="Sneaker 1 vue B" />
+          <img src="assets/images/sneaker1c.jpg" alt="Sneaker 1 vue C" />
+          <img src="assets/images/sneaker1d.jpg" alt="Sneaker 1 vue D" />
+        </div>
+      </article>
+
+      <!-- Produit 2 -->
+      <article class="product" tabindex="0" data-name="Sneaker 2">
+        <img src="assets/images/sneaker2.jpg" alt="Sneaker 2" />
+        <p>Sneaker 2</p>
+        <div class="gallery">
+          <img src="assets/images/sneaker2a.jpg" alt="Sneaker 2 vue A" />
+          <img src="assets/images/sneaker2b.jpg" alt="Sneaker 2 vue B" />
+          <img src="assets/images/sneaker2c.jpg" alt="Sneaker 2 vue C" />
+          <img src="assets/images/sneaker2d.jpg" alt="Sneaker 2 vue D" />
+        </div>
+      </article>
+
+      <!-- Produit 3 -->
+      <article class="product" tabindex="0" data-name="Sneaker 3">
+        <img src="assets/images/sneaker3.jpg" alt="Sneaker 3" />
+        <p>Sneaker 3</p>
+        <div class="gallery">
+          <img src="assets/images/sneaker3a.jpg" alt="Sneaker 3 vue A" />
+          <img src="assets/images/sneaker3b.jpg" alt="Sneaker 3 vue B" />
+          <img src="assets/images/sneaker3c.jpg" alt="Sneaker 3 vue C" />
+          <img src="assets/images/sneaker3d.jpg" alt="Sneaker 3 vue D" />
+        </div>
+      </article>
+
+      <!-- Produit 4 -->
+      <article class="product" tabindex="0" data-name="Sneaker 4">
+        <img src="assets/images/sneaker4.jpg" alt="Sneaker 4" />
+        <p>Sneaker 4</p>
+      </article>
+
+      <!-- Produit 5 -->
+      <article class="product" tabindex="0" data-name="Sneaker 5">
+        <img src="assets/images/sneaker5.jpg" alt="Sneaker 5" />
+        <p>Sneaker 5</p>
+      </article>
+
+      <!-- Produit 6 -->
+      <article class="product" tabindex="0" data-name="Sneaker 6">
+        <img src="assets/images/sneaker6.jpg" alt="Sneaker 6" />
+        <p>Sneaker 6</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Formulaire de commande -->
+  <section id="order" class="order">
+    <h2>Passer une commande</h2>
+    <form id="orderForm">
+      <div class="row">
+        <input type="text" id="name" placeholder="Votre nom" required />
+        <input type="tel" id="phone" placeholder="Téléphone" required />
+      </div>
+      <div class="row">
+        <input type="text" id="model" placeholder="Modèle choisi (ex: Sneaker 1)" required />
+        <input type="text" id="size" placeholder="Pointure (ex: 42)" required />
+      </div>
+      <div class="row">
+        <input type="number" id="qty" placeholder="Quantité" min="1" value="1" required />
+        <input type="text" id="address" placeholder="Adresse de livraison" required />
+      </div>
+      <textarea id="notes" placeholder="Notes (couleur, livraison, etc.)" rows="3"></textarea>
+
+      <div class="actions">
+        <button type="submit">Commander</button>
+        <a id="wa-btn" class="whatsapp-btn" target="_blank" rel="noopener">Commander via WhatsApp</a>
+      </div>
+      <p class="hint">Paiement à la réception ✅</p>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Sneakers Shop</p>
+    <div class="socials">
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok" class="icon-btn">
+        <!-- TikTok SVG -->
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M12.8 3c1 .9 2.2 1.5 3.6 1.6v3.1c-1.4 0-2.7-.4-3.6-1.1v6.9a5.9 5.9 0 1 1-5-5.8v3.2a2.7 2.7 0 1 0 2 2.6V3h3z" fill="currentColor"/>
+        </svg>
+        <span>TikTok</span>
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="icon-btn">
+        <!-- Instagram SVG -->
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.9a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" fill="currentColor"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
