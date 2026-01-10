@@ -33,7 +33,7 @@ const form = document.getElementById('orderForm');
 const waBtn = document.getElementById('wa-btn');
 
 // Set your WhatsApp number here (international format without +)
-const WHATSAPP_NUMBER = '221771234567';
+const WHATSAPP_NUMBER = '221779913729';
 
 function buildWhatsAppLink(){
   const name = document.getElementById('name').value.trim();
